@@ -20,6 +20,15 @@ public class Manuscrito {
     private String textoBruto;
     private LocalDateTime dataCriacao;
     private LocalDateTime dataAtualizacao;
+
+    protected Manuscrito() { }
+
+    public Manuscrito(String titulo, String textoBruto) {
+        this.titulo = titulo;
+        this.textoBruto = textoBruto;
+    }
+
+    
     
     
 }
