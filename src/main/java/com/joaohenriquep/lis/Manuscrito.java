@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 
@@ -29,68 +31,75 @@ public class Manuscrito {
     @Enumerated(EnumType.STRING)
     private Modo modo = Modo.RASCUNHO;
 
-    protected Manuscrito() { }
+    protected Manuscrito() {
+    }
 
     public Manuscrito(String titulo, String textoBruto) {
         this.titulo = titulo;
         this.textoBruto = textoBruto;
     }
 
-    public Long getId(){
+    public Long getId() {
         return this.id;
     }
 
-    public String getTitulo(){
+    public String getTitulo() {
         return this.titulo;
     }
 
-    public String getTextoBruto(){
+    public String getTextoBruto() {
         return this.textoBruto;
     }
 
-    public LocalDateTime getDataCriacao(){
+    public LocalDateTime getDataCriacao() {
         return this.dataCriacao;
     }
 
-    public LocalDateTime getDataAtualizacao(){
+    public LocalDateTime getDataAtualizacao() {
         return this.dataAtualizacao;
     }
 
-    public Modo getModo(){
+    public Modo getModo() {
         return this.modo;
     }
 
-    public void setTitulo(String titulo){
+    public void setTitulo(String titulo) {
         this.titulo = titulo;
     }
 
-    public void setTextoBruto(String textoBruto){
-        if(modo == Modo.ORGANIZACAO){
+    public void setTextoBruto(String textoBruto) {
+        if (modo == Modo.ORGANIZACAO) {
             throw new IllegalStateException("No modo organizacao, o bruto so aceita acrescimos no final");
-        }else{
+        } else {
             this.textoBruto = textoBruto;
-    }
+        }
     }
 
     public void acrescentarAoBruto(String acrescimo) {
-    if (this.textoBruto == null) {
-        this.textoBruto = acrescimo;
-    } else {
-        this.textoBruto = this.textoBruto + acrescimo;
+        if (this.textoBruto == null) {
+            this.textoBruto = acrescimo;
+        } else {
+            this.textoBruto = this.textoBruto + acrescimo;
+        }
     }
-}
 
     public void entrarEmOrganizacao() {
-    this.modo = Modo.ORGANIZACAO;
-}
+        this.modo = Modo.ORGANIZACAO;
+    }
 
     public void voltarAoRascunho() {
-    this.modo = Modo.RASCUNHO;
-}
+        this.modo = Modo.RASCUNHO;
+    }
 
+    @PrePersist
+    void aoCriar() {
+        this.dataCriacao = LocalDateTime.now();
+        this.dataAtualizacao = this.dataCriacao;
+    }
 
+    @PreUpdate
+    void aoAtualizar() {
+        this.dataAtualizacao = LocalDateTime.now();
+    }
 
-    
-    
-    
 }
