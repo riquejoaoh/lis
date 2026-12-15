@@ -1,6 +1,7 @@
 package com.joaohenriquep.lis;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -100,6 +101,22 @@ public class Manuscrito {
     @PreUpdate
     void aoAtualizar() {
         this.dataAtualizacao = LocalDateTime.now();
+    }
+
+    private String incipit(int quantidade) {
+        String[] palavras = textoBruto.trim().split("\\s+");
+        int limite = Math.min(quantidade, palavras.length);
+        return String.join(" ", Arrays.copyOfRange(palavras, 0, limite));
+    }
+
+    public String getTituloExibido() {
+        if (titulo != null && !titulo.isBlank()) {
+            return titulo;
+        }
+        if (textoBruto == null || textoBruto.isBlank()) {
+            return "(sem titulo)";
+        }
+        return incipit(3);
     }
 
 }
