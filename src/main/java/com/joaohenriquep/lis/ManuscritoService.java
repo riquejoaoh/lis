@@ -18,7 +18,7 @@ public class ManuscritoService {
 
     public Manuscrito criar(String titulo, String textoBruto) {
         if (textoBruto == null || textoBruto.isBlank()) {
-            throw new IllegalArgumentException("O texto nao pode ficar vazio");
+            throw new PedidoInvalidoException("O texto nao pode ficar vazio");
         } else {
             Manuscrito manuscrito = new Manuscrito(titulo, textoBruto);
             return repo.save(manuscrito);
