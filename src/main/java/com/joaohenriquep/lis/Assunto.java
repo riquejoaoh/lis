@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Assunto {
@@ -18,10 +20,15 @@ public class Assunto {
 
     private int ordem;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "manuscrito_id", nullable = false)
+    private Manuscrito manuscrito;
+
     protected Assunto() {
     }
 
-    public Assunto(String nome, int ordem) {
+    public Assunto(Manuscrito manuscrito, String nome, int ordem) {
+        this.manuscrito = manuscrito;
         this.nome = nome;
         this.ordem = ordem;
     }
@@ -36,6 +43,10 @@ public class Assunto {
 
     public int getOrdem() {
         return ordem;
+    }
+
+    public Manuscrito getManuscrito() {
+        return manuscrito;
     }
 
 }
