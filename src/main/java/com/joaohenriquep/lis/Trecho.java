@@ -37,4 +37,54 @@ public class Trecho {
 
     protected Trecho() {
     }
+
+    public Trecho(Manuscrito manuscrito, Assunto assunto, String texto,
+            int ordem, int inicioNoBruto, int fimNoBruto) {
+        this.manuscrito = manuscrito;
+        this.assunto = assunto;
+        this.texto = texto;
+        this.textoOriginal = texto;
+        this.ordem = ordem;
+        this.inicioNoBruto = inicioNoBruto;
+        this.fimNoBruto = fimNoBruto;
+    }
+
+    public Trecho(Manuscrito manuscrito, Assunto assunto, String texto, int ordem) {
+        this.manuscrito = manuscrito;
+        this.assunto = assunto;
+        this.texto = texto;
+        this.ordem = ordem;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getTexto() {
+        return texto;
+    }
+
+    public String getTextoOriginal() {
+        return textoOriginal;
+    }
+
+    public int getOrdem() {
+        return ordem;
+    }
+
+    public Integer getInicioNoBruto() {
+        return inicioNoBruto;
+    }
+
+    public Integer getFimNoBruto() {
+        return fimNoBruto;
+    }
+
+    public Manuscrito getManuscrito() {
+        return manuscrito;
+    }
+
+    public Assunto getAssunto() {
+        return assunto;
+    }
 }
