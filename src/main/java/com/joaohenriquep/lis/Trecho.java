@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Trecho {
@@ -24,6 +26,14 @@ public class Trecho {
     private Integer inicioNoBruto;
 
     private Integer fimNoBruto;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "manuscrito_id", nullable = false)
+    private Manuscrito manuscrito;
+
+    @ManyToOne
+    @JoinColumn(name = "assunto_id")
+    private Assunto assunto;
 
     protected Trecho() {
     }
