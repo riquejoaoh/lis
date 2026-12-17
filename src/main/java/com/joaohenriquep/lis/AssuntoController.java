@@ -22,14 +22,16 @@ public class AssuntoController {
     }
 
     @GetMapping
-    public List<Assunto> listar(@PathVariable Long manuscritoId) {
-        return service.listarDoManuscrito(manuscritoId);
+    public List<AssuntoResposta> listar(@PathVariable Long manuscritoId) {
+        return service.listarDoManuscrito(manuscritoId).stream()
+                .map(AssuntoResposta::de)
+                .toList();
     }
 
     @PostMapping
-    public ResponseEntity<Assunto> criar(@PathVariable Long manuscritoId,
-                                         @RequestBody NovoAssuntoRequest pedido) {
+    public ResponseEntity<AssuntoResposta> criar(@PathVariable Long manuscritoId,
+            @RequestBody NovoAssuntoRequest pedido) {
         Assunto novo = service.criar(manuscritoId, pedido.nome());
-        return ResponseEntity.status(HttpStatus.CREATED).body(novo);
+        return ResponseEntity.status(HttpStatus.CREATED).body(AssuntoResposta.de(novo));
     }
 }
