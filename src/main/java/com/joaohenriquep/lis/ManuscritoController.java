@@ -37,4 +37,14 @@ public class ManuscritoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(novo);
     }
 
+    @PostMapping("/{id}/organizacao")
+    public Manuscrito entrarEmOrganizacao(@PathVariable Long id) {
+        return service.entrarEmOrganizacao(id);
+    }
+
+    @PostMapping("/{id}/rascunho")
+    public Manuscrito voltarAoRascunho(@PathVariable Long id) {
+        return service.voltarAoRascunho(id);
+    }
+
 }

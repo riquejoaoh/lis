@@ -31,4 +31,16 @@ public class ManuscritoService {
                         "Manuscrito " + id + " nao encontrado"));
     }
 
+    public Manuscrito entrarEmOrganizacao(Long id) {
+        Manuscrito m = buscar(id);
+        m.entrarEmOrganizacao();
+        return repo.save(m);
+    }
+
+    public Manuscrito voltarAoRascunho(Long id) {
+        Manuscrito m = buscar(id);
+        m.voltarAoRascunho();
+        return repo.save(m);
+    }
+
 }

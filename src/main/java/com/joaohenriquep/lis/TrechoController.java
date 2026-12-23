@@ -1,0 +1,30 @@
+package com.joaohenriquep.lis;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/manuscritos/{manuscritoId}")
+public class TrechoController {
+
+    private final TrechoService service;
+
+    public TrechoController(TrechoService service) {
+        this.service = service;
+    }
+
+    @PostMapping("/trechos")
+    public ResponseEntity<TrechoResposta> classificar(@PathVariable Long manuscritoId,
+                                                      @RequestBody ClassificarRequest pedido) {
+        Trecho novo = service.classificar(manuscritoId, pedido.assuntoId(), pedido.inicio(), pedido.fim());
+        return ResponseEntity.status(HttpStatus.CREATED).body(TrechoResposta.de(novo));
+    }
+
+    @GetMapping("/assuntos/{assuntoId}/trechos")
+    public List<TrechoResposta> listar(@PathVariable Long manuscritoId, @PathVariable Long assuntoId) {
+        return service.listarDoAssunto(manuscritoId, assuntoId).stream().map(TrechoResposta::de).toList();
+    }
+}
