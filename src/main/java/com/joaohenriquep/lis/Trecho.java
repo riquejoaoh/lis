@@ -92,4 +92,29 @@ public class Trecho {
         this.assunto = novoAssunto;
         this.ordem = novaOrdem;
     }
+
+    public void descerUmaPosicao() {
+        this.ordem = this.ordem + 1;
+    }
+
+    public Trecho dividirEm(int posicao) {
+        String primeira = texto.substring(0, posicao);
+        String segunda = texto.substring(posicao);
+        boolean intacto = inicioNoBruto != null && texto.equals(textoOriginal);
+
+        Trecho novo;
+        if (intacto) {
+            int corte = inicioNoBruto + posicao;
+            novo = new Trecho(manuscrito, assunto, segunda, ordem + 1, corte, fimNoBruto);
+            this.fimNoBruto = corte;
+            this.textoOriginal = primeira;
+        } else {
+            novo = new Trecho(manuscrito, assunto, segunda, ordem + 1);
+            this.inicioNoBruto = null;
+            this.fimNoBruto = null;
+            this.textoOriginal = null;
+        }
+        this.texto = primeira;
+        return novo;
+    }
 }

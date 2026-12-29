@@ -3,6 +3,7 @@ package com.joaohenriquep.lis;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class TrechoService {
@@ -40,12 +41,7 @@ public class TrechoService {
     }
 
     public Trecho mover(Long manuscritoId, Long trechoId, Long assuntoId) {
-        manuscritoService.buscar(manuscritoId);
-
-        Trecho t = repo.findById(trechoId)
-                .filter(x -> x.getManuscrito().getId().equals(manuscritoId))
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Trecho " + trechoId + " nao encontrado"));
-
+        Trecho t = buscarTrecho(manuscritoId, trechoId);
         Assunto destino = buscarAssunto(manuscritoId, assuntoId);
 
         if (t.getAssunto() != null && t.getAssunto().getId().equals(assuntoId)) {
@@ -56,9 +52,38 @@ public class TrechoService {
         return repo.save(t);
     }
 
+    @Transactional
+    public List<Trecho> dividir(Long manuscritoId, Long trechoId, int posicao) {
+        Trecho t = buscarTrecho(manuscritoId, trechoId);
+
+        if (posicao <= 0 || posicao >= t.getTexto().length()) {
+            throw new PedidoInvalidoException("O corte precisa ficar dentro do trecho");
+        }
+
+        if (t.getAssunto() != null) {
+            for (Trecho outro : repo.findByAssuntoIdOrderByOrdemAsc(t.getAssunto().getId())) {
+                if (outro.getOrdem() > t.getOrdem()) {
+                    outro.descerUmaPosicao();
+                }
+            }
+        }
+
+        Trecho novo = t.dividirEm(posicao);
+        repo.save(t);
+        repo.save(novo);
+        return List.of(t, novo);
+    }
+
     public List<Trecho> listarDoAssunto(Long manuscritoId, Long assuntoId) {
         manuscritoService.buscar(manuscritoId);
         return repo.findByAssuntoIdOrderByOrdemAsc(assuntoId);
+    }
+
+    private Trecho buscarTrecho(Long manuscritoId, Long trechoId) {
+        manuscritoService.buscar(manuscritoId);
+        return repo.findById(trechoId)
+                .filter(x -> x.getManuscrito().getId().equals(manuscritoId))
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Trecho " + trechoId + " nao encontrado"));
     }
 
     private Assunto buscarAssunto(Long manuscritoId, Long assuntoId) {

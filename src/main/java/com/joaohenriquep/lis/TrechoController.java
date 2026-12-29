@@ -33,4 +33,11 @@ public class TrechoController {
             @RequestBody MoverRequest pedido) {
         return TrechoResposta.de(service.mover(manuscritoId, trechoId, pedido.assuntoId()));
     }
+
+    @PostMapping("/trechos/{trechoId}/dividir")
+    public List<TrechoResposta> dividir(@PathVariable Long manuscritoId, @PathVariable Long trechoId,
+            @RequestBody DividirRequest pedido) {
+        return service.dividir(manuscritoId, trechoId, pedido.posicao())
+                .stream().map(TrechoResposta::de).toList();
+    }
 }
