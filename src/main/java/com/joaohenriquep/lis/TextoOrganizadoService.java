@@ -38,4 +38,20 @@ public class TextoOrganizadoService {
 
         return new TextoOrganizado(m.getTituloExibido(), secoes);
     }
+
+    public String exportarTxt(Long manuscritoId) {
+        TextoOrganizado organizado = montar(manuscritoId);
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(organizado.titulo()).append("\n\n");
+
+        for (SecaoOrganizada secao : organizado.secoes()) {
+            sb.append("== ").append(secao.assunto()).append(" ==\n\n");
+            for (TrechoResposta t : secao.trechos()) {
+                sb.append(t.texto().strip()).append("\n\n");
+            }
+        }
+
+        return sb.toString();
+    }
 }
