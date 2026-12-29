@@ -87,4 +87,9 @@ public class Trecho {
     public Assunto getAssunto() {
         return assunto;
     }
+
+    public void moverPara(Assunto novoAssunto, int novaOrdem) {
+        this.assunto = novoAssunto;
+        this.ordem = novaOrdem;
+    }
 }

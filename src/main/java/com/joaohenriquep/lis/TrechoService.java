@@ -12,7 +12,7 @@ public class TrechoService {
     private final ManuscritoService manuscritoService;
 
     public TrechoService(TrechoRepository repo, AssuntoRepository assuntoRepo,
-                         ManuscritoService manuscritoService) {
+            ManuscritoService manuscritoService) {
         this.repo = repo;
         this.assuntoRepo = assuntoRepo;
         this.manuscritoService = manuscritoService;
@@ -25,14 +25,7 @@ public class TrechoService {
             throw new PedidoInvalidoException("So da para classificar no modo organizacao");
         }
 
-        if (assuntoId == null) {
-            throw new PedidoInvalidoException("Escolha um assunto");
-        }
-        Assunto a = assuntoRepo.findById(assuntoId)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Assunto " + assuntoId + " nao encontrado"));
-        if (!a.getManuscrito().getId().equals(manuscritoId)) {
-            throw new PedidoInvalidoException("Esse assunto e de outro manuscrito");
-        }
+        Assunto a = buscarAssunto(manuscritoId, assuntoId);
 
         String bruto = m.getTextoBruto();
         if (bruto == null || inicio < 0 || fim > bruto.length() || inicio >= fim) {
@@ -43,12 +36,45 @@ public class TrechoService {
             throw new PedidoInvalidoException("A selecao esta vazia");
         }
 
-        int ordem = repo.findByAssuntoIdOrderByOrdemAsc(assuntoId).size() + 1;
-        return repo.save(new Trecho(m, a, texto, ordem, inicio, fim));
+        return repo.save(new Trecho(m, a, texto, proximaOrdem(assuntoId), inicio, fim));
+    }
+
+    public Trecho mover(Long manuscritoId, Long trechoId, Long assuntoId) {
+        manuscritoService.buscar(manuscritoId);
+
+        Trecho t = repo.findById(trechoId)
+                .filter(x -> x.getManuscrito().getId().equals(manuscritoId))
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Trecho " + trechoId + " nao encontrado"));
+
+        Assunto destino = buscarAssunto(manuscritoId, assuntoId);
+
+        if (t.getAssunto() != null && t.getAssunto().getId().equals(assuntoId)) {
+            return t;
+        }
+
+        t.moverPara(destino, proximaOrdem(assuntoId));
+        return repo.save(t);
     }
 
     public List<Trecho> listarDoAssunto(Long manuscritoId, Long assuntoId) {
         manuscritoService.buscar(manuscritoId);
         return repo.findByAssuntoIdOrderByOrdemAsc(assuntoId);
+    }
+
+    private Assunto buscarAssunto(Long manuscritoId, Long assuntoId) {
+        if (assuntoId == null) {
+            throw new PedidoInvalidoException("Escolha um assunto");
+        }
+        Assunto a = assuntoRepo.findById(assuntoId)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Assunto " + assuntoId + " nao encontrado"));
+        if (!a.getManuscrito().getId().equals(manuscritoId)) {
+            throw new PedidoInvalidoException("Esse assunto e de outro manuscrito");
+        }
+        return a;
+    }
+
+    private int proximaOrdem(Long assuntoId) {
+        List<Trecho> lista = repo.findByAssuntoIdOrderByOrdemAsc(assuntoId);
+        return lista.isEmpty() ? 1 : lista.get(lista.size() - 1).getOrdem() + 1;
     }
 }

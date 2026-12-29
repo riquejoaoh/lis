@@ -18,7 +18,7 @@ public class TrechoController {
 
     @PostMapping("/trechos")
     public ResponseEntity<TrechoResposta> classificar(@PathVariable Long manuscritoId,
-                                                      @RequestBody ClassificarRequest pedido) {
+            @RequestBody ClassificarRequest pedido) {
         Trecho novo = service.classificar(manuscritoId, pedido.assuntoId(), pedido.inicio(), pedido.fim());
         return ResponseEntity.status(HttpStatus.CREATED).body(TrechoResposta.de(novo));
     }
@@ -26,5 +26,11 @@ public class TrechoController {
     @GetMapping("/assuntos/{assuntoId}/trechos")
     public List<TrechoResposta> listar(@PathVariable Long manuscritoId, @PathVariable Long assuntoId) {
         return service.listarDoAssunto(manuscritoId, assuntoId).stream().map(TrechoResposta::de).toList();
+    }
+
+    @PostMapping("/trechos/{trechoId}/mover")
+    public TrechoResposta mover(@PathVariable Long manuscritoId, @PathVariable Long trechoId,
+            @RequestBody MoverRequest pedido) {
+        return TrechoResposta.de(service.mover(manuscritoId, trechoId, pedido.assuntoId()));
     }
 }
