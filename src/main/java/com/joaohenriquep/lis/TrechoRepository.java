@@ -8,5 +8,5 @@ public interface TrechoRepository extends JpaRepository<Trecho, Long> {
 
     List<Trecho> findByAssuntoIdOrderByOrdemAsc(Long assuntoId);
 
-    List<Trecho> findByManuscritoIdAndAssuntoIsNull(Long manuscritoId);
+    List<Trecho> findByManuscritoIdAndAssuntoIsNullOrderByIdAsc(Long manuscritoId);
 }
