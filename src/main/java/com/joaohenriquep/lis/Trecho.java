@@ -121,4 +121,16 @@ public class Trecho {
     public void ficarSemAssunto() {
         this.assunto = null;
     }
+
+    public void editarTexto(String novoTexto) {
+        this.texto = novoTexto;
+    }
+
+    public void restaurarOriginal() {
+        this.texto = this.textoOriginal;
+    }
+
+    public boolean isEditado() {
+        return textoOriginal != null && !texto.equals(textoOriginal);
+    }
 }

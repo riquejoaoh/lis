@@ -74,6 +74,28 @@ public class TrechoService {
         return List.of(t, novo);
     }
 
+    public Trecho editar(Long manuscritoId, Long trechoId, String novoTexto) {
+        Trecho t = buscarTrecho(manuscritoId, trechoId);
+
+        if (novoTexto == null || novoTexto.isBlank()) {
+            throw new PedidoInvalidoException("O texto do trecho nao pode ficar vazio");
+        }
+
+        t.editarTexto(novoTexto);
+        return repo.save(t);
+    }
+
+    public Trecho restaurar(Long manuscritoId, Long trechoId) {
+        Trecho t = buscarTrecho(manuscritoId, trechoId);
+
+        if (t.getTextoOriginal() == null) {
+            throw new PedidoInvalidoException("Esse trecho nao tem texto original para restaurar");
+        }
+
+        t.restaurarOriginal();
+        return repo.save(t);
+    }
+
     public List<Trecho> listarDoAssunto(Long manuscritoId, Long assuntoId) {
         manuscritoService.buscar(manuscritoId);
         return repo.findByAssuntoIdOrderByOrdemAsc(assuntoId);

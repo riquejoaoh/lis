@@ -40,4 +40,15 @@ public class TrechoController {
         return service.dividir(manuscritoId, trechoId, pedido.posicao())
                 .stream().map(TrechoResposta::de).toList();
     }
+
+    @PutMapping("/trechos/{trechoId}/texto")
+    public TrechoResposta editar(@PathVariable Long manuscritoId, @PathVariable Long trechoId,
+            @RequestBody EditarTrechoRequest pedido) {
+        return TrechoResposta.de(service.editar(manuscritoId, trechoId, pedido.texto()));
+    }
+
+    @PostMapping("/trechos/{trechoId}/restaurar")
+    public TrechoResposta restaurar(@PathVariable Long manuscritoId, @PathVariable Long trechoId) {
+        return TrechoResposta.de(service.restaurar(manuscritoId, trechoId));
+    }
 }
