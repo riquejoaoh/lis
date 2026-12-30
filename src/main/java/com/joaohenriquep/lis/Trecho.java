@@ -137,4 +137,9 @@ public class Trecho {
     public void mudarOrdem(int novaOrdem) {
         this.ordem = novaOrdem;
     }
+
+    public void reposicionar(Integer inicio, Integer fim) {
+        this.inicioNoBruto = inicio;
+        this.fimNoBruto = fim;
+    }
 }

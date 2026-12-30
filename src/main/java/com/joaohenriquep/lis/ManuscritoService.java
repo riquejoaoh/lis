@@ -48,6 +48,52 @@ public class ManuscritoService {
     }
 
     @Transactional
+    public Manuscrito editarBruto(Long id, String novoTexto) {
+        Manuscrito m = buscar(id);
+
+        if (m.getModo() == Modo.ORGANIZACAO) {
+            throw new PedidoInvalidoException("No modo organizacao, o bruto so aceita acrescimos no final");
+        }
+        if (novoTexto == null || novoTexto.isBlank()) {
+            throw new PedidoInvalidoException("O texto nao pode ficar vazio");
+        }
+
+        m.setTextoBruto(novoTexto);
+
+        for (Trecho t : trechoRepo.findByManuscritoId(id)) {
+            String original = t.getTextoOriginal();
+            if (original == null) {
+                continue;
+            }
+            int achou = novoTexto.indexOf(original);
+            if (achou >= 0) {
+                t.reposicionar(achou, achou + original.length());
+            } else {
+                t.reposicionar(null, null);
+            }
+        }
+
+        return repo.save(m);
+    }
+
+    public Manuscrito acrescentar(Long id, String acrescimo) {
+        Manuscrito m = buscar(id);
+
+        if (acrescimo == null || acrescimo.isBlank()) {
+            throw new PedidoInvalidoException("O acrescimo nao pode ficar vazio");
+        }
+
+        m.acrescentarAoBruto(acrescimo);
+        return repo.save(m);
+    }
+
+    public Manuscrito mudarTitulo(Long id, String titulo) {
+        Manuscrito m = buscar(id);
+        m.setTitulo(titulo == null || titulo.isBlank() ? null : titulo.trim());
+        return repo.save(m);
+    }
+
+    @Transactional
     public void apagar(Long id) {
         Manuscrito m = buscar(id);
 

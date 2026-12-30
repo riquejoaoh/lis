@@ -47,4 +47,19 @@ public class ManuscritoController {
         service.apagar(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}/bruto")
+    public ManuscritoResposta editarBruto(@PathVariable Long id, @RequestBody TextoBrutoRequest pedido) {
+        return ManuscritoResposta.de(service.editarBruto(id, pedido.texto()));
+    }
+
+    @PostMapping("/{id}/acrescimo")
+    public ManuscritoResposta acrescentar(@PathVariable Long id, @RequestBody TextoBrutoRequest pedido) {
+        return ManuscritoResposta.de(service.acrescentar(id, pedido.texto()));
+    }
+
+    @PutMapping("/{id}/titulo")
+    public ManuscritoResposta mudarTitulo(@PathVariable Long id, @RequestBody TituloRequest pedido) {
+        return ManuscritoResposta.de(service.mudarTitulo(id, pedido.titulo()));
+    }
 }

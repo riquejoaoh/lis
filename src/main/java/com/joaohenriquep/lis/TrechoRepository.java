@@ -11,4 +11,6 @@ public interface TrechoRepository extends JpaRepository<Trecho, Long> {
     List<Trecho> findByManuscritoIdAndAssuntoIsNullOrderByIdAsc(Long manuscritoId);
 
     void deleteByManuscritoId(Long manuscritoId);
+
+    List<Trecho> findByManuscritoId(Long manuscritoId);
 }
