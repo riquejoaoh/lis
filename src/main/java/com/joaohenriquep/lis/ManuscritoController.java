@@ -2,6 +2,7 @@ package com.joaohenriquep.lis;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -45,6 +46,12 @@ public class ManuscritoController {
     @PostMapping("/{id}/rascunho")
     public Manuscrito voltarAoRascunho(@PathVariable Long id) {
         return service.voltarAoRascunho(id);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> apagar(@PathVariable Long id) {
+        service.apagar(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
