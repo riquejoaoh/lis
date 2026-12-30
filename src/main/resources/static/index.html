@@ -10,6 +10,9 @@
 <body>
     <h1>Lis</h1>
     <p>Seus manuscritos</p>
+
+    <a href="manuscrito.html">+ Novo manuscrito</a>
+
     <ul id="lista"></ul>
 
     <script>
@@ -27,7 +30,10 @@
 
             for (const m of manuscritos) {
                 const item = document.createElement('li');
-                item.textContent = m.tituloExibido + ' (' + m.modo + ')';
+                const link = document.createElement('a');
+                link.href = 'manuscrito.html?id=' + m.id;
+                link.textContent = m.tituloExibido;
+                item.appendChild(link);
                 lista.appendChild(item);
             }
         }
