@@ -49,4 +49,8 @@ public class Assunto {
         return manuscrito;
     }
 
+    public void renomear(String novoNome) {
+        this.nome = novoNome;
+    }
+
 }

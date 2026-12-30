@@ -44,6 +44,17 @@ public class AssuntoService {
         repo.delete(a);
     }
 
+    public Assunto renomear(Long manuscritoId, Long assuntoId, String novoNome) {
+        Assunto a = buscar(manuscritoId, assuntoId);
+
+        if (novoNome == null || novoNome.isBlank()) {
+            throw new PedidoInvalidoException("O nome do assunto nao pode ficar vazio");
+        }
+
+        a.renomear(novoNome.trim());
+        return repo.save(a);
+    }
+
     private Assunto buscar(Long manuscritoId, Long assuntoId) {
         manuscritoService.buscar(manuscritoId);
         return repo.findById(assuntoId)
