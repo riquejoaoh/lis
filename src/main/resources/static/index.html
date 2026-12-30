@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lis</title>
+</head>
+
+<body>
+    <h1>Lis</h1>
+    <p>Seus manuscritos</p>
+    <ul id="lista"></ul>
+
+    <script>
+        async function carregarManuscritos() {
+            const resposta = await fetch('/manuscritos');
+            const manuscritos = await resposta.json();
+
+            const lista = document.getElementById('lista');
+            lista.innerHTML = '';
+
+            if (manuscritos.length === 0) {
+                lista.innerHTML = '<li>Nenhum manuscrito ainda.</li>';
+                return;
+            }
+
+            for (const m of manuscritos) {
+                const item = document.createElement('li');
+                item.textContent = m.tituloExibido + ' (' + m.modo + ')';
+                lista.appendChild(item);
+            }
+        }
+
+        carregarManuscritos();
+    </script>
+</body>
+
+</html>
