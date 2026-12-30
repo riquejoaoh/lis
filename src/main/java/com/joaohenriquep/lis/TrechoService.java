@@ -96,6 +96,11 @@ public class TrechoService {
         return repo.save(t);
     }
 
+    public void apagar(Long manuscritoId, Long trechoId) {
+        Trecho t = buscarTrecho(manuscritoId, trechoId);
+        repo.delete(t);
+    }
+
     public List<Trecho> listarDoAssunto(Long manuscritoId, Long assuntoId) {
         manuscritoService.buscar(manuscritoId);
         return repo.findByAssuntoIdOrderByOrdemAsc(assuntoId);

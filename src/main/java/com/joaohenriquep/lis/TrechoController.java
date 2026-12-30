@@ -51,4 +51,10 @@ public class TrechoController {
     public TrechoResposta restaurar(@PathVariable Long manuscritoId, @PathVariable Long trechoId) {
         return TrechoResposta.de(service.restaurar(manuscritoId, trechoId));
     }
+
+    @DeleteMapping("/trechos/{trechoId}")
+    public ResponseEntity<Void> apagar(@PathVariable Long manuscritoId, @PathVariable Long trechoId) {
+        service.apagar(manuscritoId, trechoId);
+        return ResponseEntity.noContent().build();
+    }
 }
