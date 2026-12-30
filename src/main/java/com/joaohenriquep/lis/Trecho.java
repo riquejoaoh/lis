@@ -117,4 +117,8 @@ public class Trecho {
         this.texto = primeira;
         return novo;
     }
+
+    public void ficarSemAssunto() {
+        this.assunto = null;
+    }
 }

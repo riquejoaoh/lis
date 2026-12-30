@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -33,5 +34,11 @@ public class AssuntoController {
             @RequestBody NovoAssuntoRequest pedido) {
         Assunto novo = service.criar(manuscritoId, pedido.nome());
         return ResponseEntity.status(HttpStatus.CREATED).body(AssuntoResposta.de(novo));
+    }
+
+    @DeleteMapping("/{assuntoId}")
+    public ResponseEntity<Void> apagar(@PathVariable Long manuscritoId, @PathVariable Long assuntoId) {
+        service.apagar(manuscritoId, assuntoId);
+        return ResponseEntity.noContent().build();
     }
 }
