@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.HashSet;
 
 @Service
 public class TrechoService {
@@ -99,6 +100,24 @@ public class TrechoService {
     public void apagar(Long manuscritoId, Long trechoId) {
         Trecho t = buscarTrecho(manuscritoId, trechoId);
         repo.delete(t);
+    }
+
+    @Transactional
+    public List<Trecho> reordenar(Long manuscritoId, Long assuntoId, List<Long> ids) {
+        buscarAssunto(manuscritoId, assuntoId);
+        List<Trecho> atuais = repo.findByAssuntoIdOrderByOrdemAsc(assuntoId);
+        List<Long> idsAtuais = atuais.stream().map(Trecho::getId).toList();
+
+        if (ids == null || ids.size() != idsAtuais.size()
+                || !new HashSet<>(ids).equals(new HashSet<>(idsAtuais))) {
+            throw new PedidoInvalidoException("A lista precisa ter todos os trechos do assunto, cada um uma vez");
+        }
+
+        for (Trecho t : atuais) {
+            t.mudarOrdem(ids.indexOf(t.getId()) + 1);
+        }
+
+        return repo.findByAssuntoIdOrderByOrdemAsc(assuntoId);
     }
 
     public List<Trecho> listarDoAssunto(Long manuscritoId, Long assuntoId) {

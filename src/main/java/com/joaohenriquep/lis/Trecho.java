@@ -133,4 +133,8 @@ public class Trecho {
     public boolean isEditado() {
         return textoOriginal != null && !texto.equals(textoOriginal);
     }
+
+    public void mudarOrdem(int novaOrdem) {
+        this.ordem = novaOrdem;
+    }
 }

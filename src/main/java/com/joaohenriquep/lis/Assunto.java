@@ -53,4 +53,8 @@ public class Assunto {
         this.nome = novoNome;
     }
 
+    public void mudarOrdem(int novaOrdem) {
+        this.ordem = novaOrdem;
+    }
+
 }

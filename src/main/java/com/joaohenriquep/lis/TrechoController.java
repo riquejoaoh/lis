@@ -57,4 +57,12 @@ public class TrechoController {
         service.apagar(manuscritoId, trechoId);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/assuntos/{assuntoId}/trechos/ordem")
+    public List<TrechoResposta> reordenar(@PathVariable Long manuscritoId, @PathVariable Long assuntoId,
+            @RequestBody ReordenarRequest pedido) {
+        return service.reordenar(manuscritoId, assuntoId, pedido.ids()).stream()
+                .map(TrechoResposta::de)
+                .toList();
+    }
 }

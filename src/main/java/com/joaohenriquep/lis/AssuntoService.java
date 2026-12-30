@@ -1,6 +1,7 @@
 package com.joaohenriquep.lis;
 
 import java.util.List;
+import java.util.HashSet;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -53,6 +54,23 @@ public class AssuntoService {
 
         a.renomear(novoNome.trim());
         return repo.save(a);
+    }
+
+    @Transactional
+    public List<Assunto> reordenar(Long manuscritoId, List<Long> ids) {
+        List<Assunto> atuais = listarDoManuscrito(manuscritoId);
+        List<Long> idsAtuais = atuais.stream().map(Assunto::getId).toList();
+
+        if (ids == null || ids.size() != idsAtuais.size()
+                || !new HashSet<>(ids).equals(new HashSet<>(idsAtuais))) {
+            throw new PedidoInvalidoException("A lista precisa ter todos os assuntos, cada um uma vez");
+        }
+
+        for (Assunto a : atuais) {
+            a.mudarOrdem(ids.indexOf(a.getId()) + 1);
+        }
+
+        return listarDoManuscrito(manuscritoId);
     }
 
     private Assunto buscar(Long manuscritoId, Long assuntoId) {

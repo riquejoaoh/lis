@@ -48,4 +48,12 @@ public class AssuntoController {
             @RequestBody NovoAssuntoRequest pedido) {
         return AssuntoResposta.de(service.renomear(manuscritoId, assuntoId, pedido.nome()));
     }
+
+    @PutMapping("/ordem")
+    public List<AssuntoResposta> reordenar(@PathVariable Long manuscritoId,
+            @RequestBody ReordenarRequest pedido) {
+        return service.reordenar(manuscritoId, pedido.ids()).stream()
+                .map(AssuntoResposta::de)
+                .toList();
+    }
 }
